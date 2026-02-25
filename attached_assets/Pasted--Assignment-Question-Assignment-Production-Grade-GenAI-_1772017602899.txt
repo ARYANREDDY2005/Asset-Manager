@@ -1,0 +1,183 @@
+# **Assignment Question**
+
+# 🧠 Assignment: Production-Grade GenAI Assistant with RAG
+
+---
+
+## 🛠 Tech Stack (Mandatory)
+
+- Large Language Model API (OpenAI / Gemini / Claude / Mistral)
+- Embeddings API
+- RAG (Retrieval-Augmented Generation)
+- Backend: Node.js or Python
+- Frontend: React.js (preferred) or Basic HTML
+- Vector storage (in-memory / SQLite / simple DB)
+
+---
+
+# 🎯 Problem Statement
+
+Build a **production-style GenAI-powered Chat Assistant** that answers user questions using **Retrieval-Augmented Generation (RAG)**.
+
+The assistant must:
+
+1. Convert documents into embeddings
+2. Store and retrieve them via similarity search
+3. Inject relevant context into the LLM prompt
+4. Generate grounded responses
+
+This project must demonstrate **real embedding-based retrieval**, not keyword matching or hardcoded answers.
+
+---
+
+# ✅ Functional Requirements (Mandatory)
+
+---
+
+## 1️⃣ Document Knowledge Base
+
+Students must:
+
+- Create a `docs.json` file containing **5–10 meaningful documents**
+- Implement proper **document chunking**
+- Generate embeddings for each chunk
+- Store embeddings in vector storage
+
+### Example Format
+
+```json
+[
+  {
+    "title": "Reset Password",
+    "content": "Users can reset their password from Settings > Security."
+  }
+]
+```
+
+### Requirements
+
+- Chunk long documents (300–500 tokens recommended)
+- Store embedding vectors
+- Ensure retrievable via cosine similarity or dot product
+
+---
+
+## 2️⃣ RAG Implementation (Core of Project)
+
+Students must:
+
+- Generate embeddings for:
+    - Document chunks
+    - User query
+- Perform similarity search
+- Retrieve top 3 most relevant chunks
+- Apply a similarity threshold
+- Inject retrieved chunks into prompt
+- Prevent hallucinated responses through prompt grounding
+
+If similarity score is too low, system should:
+
+- Return a safe fallback response
+- Or indicate insufficient information
+
+⚠️ Must be embedding-based retrieval. No keyword search.
+
+---
+
+## 3️⃣ LLM Integration
+
+Students must:
+
+- Integrate real LLM API
+- Construct structured prompt including:
+    - Retrieved context
+    - Conversation history
+    - User question
+- Use controlled temperature (recommended: 0–0.3)
+- Log token usage (if API supports)
+- Handle:
+    - API failures
+    - Timeout
+    - Invalid key
+    - Rate limits
+
+---
+
+## 4️⃣ Chat Interface (Frontend)
+
+Must include:
+
+- Input field
+- Send button
+- Message display (user + assistant)
+- Loading state
+- Session handling (localStorage sessionId)
+
+Optional:
+
+- “New Chat” button
+- Scroll to bottom
+- Markdown rendering
+- Timestamps
+
+---
+
+## 5️⃣ Context Handling
+
+- Maintain last **3–5 message pairs**
+- Store conversation history (in memory or DB)
+- Include history in prompt
+- Ensure context does not override document grounding
+
+---
+
+# 🔌 API Requirements
+
+---
+
+### POST `/api/chat`
+
+### Request
+
+```json
+{
+  "sessionId": "abc123",
+  "message": "How can I reset my password?"
+}
+```
+
+### Response
+
+```json
+{
+  "reply": "Users can reset their password from Settings > Security.",
+  "tokensUsed": 120,
+  "retrievedChunks": 3
+}
+```
+
+### API Requirements
+
+- Validate input
+- Return structured JSON errors
+- Log similarity scores (optional but recommended)
+- Ensure retrieval happens before LLM call
+
+---
+
+# 📦 Deliverables
+
+1. GitHub Repository
+2. README including:
+    - Architecture diagram
+    - RAG workflow explanation
+    - Embedding strategy
+    - Similarity search explanation
+    - Prompt design reasoning
+    - Setup instructions
+3. Screenshots
+4. Demo video (recommended)
+
+---
+
+# 📊 Evaluation Criteria

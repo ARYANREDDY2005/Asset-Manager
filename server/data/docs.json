@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "title": "Getting Started with RAG",
+    "content": "RAG (Retrieval-Augmented Generation) is a technique that combines information retrieval with language model generation. It works by first retrieving relevant documents from a knowledge base, then using those documents as context for generating responses. This prevents hallucinations and ensures responses are grounded in factual information from your knowledge base."
+  },
+  {
+    "id": "2",
+    "title": "How Embeddings Work",
+    "content": "Embeddings are numerical vector representations of text that capture semantic meaning. Similar concepts have similar embeddings in vector space. When you convert text to embeddings, you can use cosine similarity to measure how related two pieces of text are. This is the foundation of semantic search in RAG systems."
+  },
+  {
+    "id": "3",
+    "title": "Vector Similarity Search",
+    "content": "Vector similarity search finds the most relevant documents by comparing query embeddings with document embeddings. Cosine similarity measures the angle between two vectors, with values ranging from -1 to 1. A similarity score above 0.7 typically indicates high relevance. The system retrieves the top 3 most similar chunks to provide context to the LLM."
+  },
+  {
+    "id": "4",
+    "title": "Chunking Strategy",
+    "content": "Document chunking splits large documents into smaller pieces (300-500 tokens recommended). This ensures each chunk is focused and can be precisely matched to user queries. Overlapping chunks by 50-100 words helps preserve context across boundaries. Each chunk gets its own embedding vector for retrieval."
+  },
+  {
+    "id": "5",
+    "title": "Prompt Engineering for RAG",
+    "content": "Effective RAG prompts explicitly instruct the model to use only the provided context. Always include phrases like 'Answer using ONLY the context below' and 'If the context does not contain relevant information, say you don't know.' Use low temperature (0-0.3) for more deterministic, factual responses."
+  },
+  {
+    "id": "6",
+    "title": "Preventing Hallucinations",
+    "content": "To prevent AI hallucinations in RAG systems, implement a similarity threshold (typically 0.7). If no chunks exceed this threshold, return a safe fallback message instead of generating from the LLM. Always log similarity scores for debugging. Include retrieved chunks in the prompt with clear boundaries."
+  },
+  {
+    "id": "7",
+    "title": "Context Window Management",
+    "content": "Modern LLMs have limited context windows. Maintain the last 3-5 message pairs in conversation history. When combining retrieved context with conversation history, ensure total tokens stay within model limits. Prioritize recent context and most relevant retrieved chunks when space is limited."
+  },
+  {
+    "id": "8",
+    "title": "Production Best Practices",
+    "content": "For production RAG systems: use persistent vector storage (not in-memory), implement proper error handling for API failures and timeouts, log token usage for cost monitoring, cache embeddings to avoid regenerating them, implement rate limiting, and monitor similarity score distributions to tune your threshold."
+  }
+]

@@ -1,0 +1,131 @@
+# Assignment Reference Document
+
+# Production-Grade RAG Assistant
+
+## 1. Objective
+
+The goal is to build a **GenAI Chat Assistant** that doesn't just "guess" answers but "retrieves" facts from a private knowledge base before responding. This prevents AI hallucinations and ensures the assistant provides accurate, company-specific information.
+
+## 2. Technical Requirements
+
+Before starting, ensure you have the following installed and configured:
+
+- **Runtime:** Node.js (v18+) or Python (3.9+).
+- **LLM & Embeddings:** Gemini API (or OpenAI).
+- **Frontend:** React.js (created via `vite`) or Tailwind CSS for basic HTML.
+- **State Management:** `localStorage` for session handling.
+- **Math Library:** `compute-cosine-similarity` (npm) or `numpy` (Python) for vector comparisons.
+
+## 3. Step-by-Step Instructions
+
+### Step 1: Prepare the Knowledge Base
+
+Create a file named `docs.json`. This acts as your assistant's "brain."
+
+- **Action:** Write 5–10 entries about a specific topic (e.g., University Policies, a Game Guide, or HR Rules).
+- **Note:** Keep content clear and factual.
+
+### Step 2: Implement Document Chunking
+
+Large files are hard for AI to read. You must split them into smaller pieces.
+
+- **Action:** Write a utility function to split text into chunks of roughly 300 words.
+- **Action:** Add a small "overlap" (50 words) so the end of Chunk A and the start of Chunk B share some context.
+
+### Step 3: Generate Embeddings (The Pre-Processing)
+
+You need to convert your text chunks into numbers (vectors).
+
+- **Action:** Create a script that loops through your chunks.
+- **Action:** Send each chunk to the **Embeddings API**.
+- **Action:** Save the results into a file called `vector_store.json`.
+
+### Step 4: Build the Retrieval Engine
+
+When a user asks a question, you need to find the best chunk.
+
+- **Action:** Convert the **User Query** into an embedding vector.
+- **Action:** Compare the User Query Vector against every vector in `vector_store.json` using **Cosine Similarity**.
+- **Action:** Sort results and pick the Top 3 chunks with the highest scores.
+
+### Step 5: Construct the Augmented Prompt
+
+Combine the retrieved chunks with the user's original question.
+
+- **Action:** Create a "System Prompt" that tells the AI: "Use only the context below. If you don't know, say you don't know."
+- **Action:** Append the Top 3 chunks and the User Question to this prompt.
+
+### Step 6: Integrate the LLM & Chat UI
+
+- **Action:** Send the "Augmented Prompt" to the LLM.
+- **Action:** Build a React interface with a message list and a loading spinner.
+- **Action:** Save the `sessionId` in `localStorage` so the user stays "logged in" during their session.
+
+## 4. Project Structure
+
+Organize your files as follows to maintain a production-grade codebase:
+
+```
+rag-assistant/
+├── backend/
+│   ├── data/
+│   │   ├── docs.json           # Raw knowledge base
+│   │   └── vector_store.json   # Processed text + embeddings
+│   ├── scripts/
+│   │   └── ingest.js           # Script to generate embeddings
+│   ├── utils/
+│   │   └── vector_math.js      # Cosine similarity logic
+│   └── server.js               # Express/FastAPI main entry point
+├── frontend/
+│   ├── src/
+│   │   ├── components/         # ChatWindow, Message, Input
+│   │   └── App.jsx
+│   └── index.html
+└── README.md                   # Documentation & Architecture
+```
+
+## 5. Example Code Snippets
+
+### A. Document Schema (`docs.json`)
+
+```
+[
+  {
+    "id": "1",
+    "title": "Refund Policy",
+    "content": "Customers can request a full refund within 30 days of purchase if the item is unused."
+  }
+]
+```
+
+### B. Similarity Search Logic (Conceptual)
+
+```
+// Function to find the best match
+function findMostRelevant(queryVector, allDocVectors) {
+  return allDocVectors
+    .map(doc => ({
+      ...doc,
+      score: calculateCosineSimilarity(queryVector, doc.vector)
+    }))
+    .filter(doc => doc.score > 0.7) // Threshold: only take relevant stuff
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3); // Get top 3
+}
+```
+
+### C. The Grounded Prompt Template
+
+```
+"You are a helpful support assistant.
+Answer the question using ONLY the context provided below.
+CONTEXT:
+1. ${retrievedChunks[0].content}
+2. ${retrievedChunks[1].content}
+
+USER QUESTION: ${userMessage}
+
+ANSWER:"
+```
+
+*Follow this structure to ensure all assignment requirements are met with high quality.*
